@@ -1,0 +1,1621 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameForge Studio | Precision Video Editing Agency</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#09090B',
+              card: '#121216',
+              border: '#22222A',
+              amber: '#F59E0B',
+              cyan: '#06B6D4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+    /* Subtle cinematic grid background */
+    .bg-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F59E0B;
+    }
+    /* Glow animations */
+    .glow-amber {
+      box-shadow: 0 0 32px -8px rgba(245, 158, 11, 0.45);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 32px -8px rgba(6, 182, 212, 0.4);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-studio-bg/80 backdrop-blur-md border-b border-studio-border/80">
+    <!-- Admin Mode Active Indicator Bar -->
+    <div id="adminActiveBar" class="hidden bg-amber-500 text-zinc-950 text-xs font-semibold px-4 py-1.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-zinc-950 animate-ping"></span>
+          <span>Admin Mode Active — Changes save automatically in your browser.</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="openDashboardFromBar" class="px-3 py-1 rounded-lg bg-zinc-950 text-white hover:bg-zinc-800 transition-colors">
+            Open Dashboard
+          </button>
+          <button id="exitAdminBtn" class="px-3 py-1 rounded-lg border border-zinc-950/40 hover:bg-zinc-950/10 transition-colors">
+            Save & Exit Admin
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-cyan-500 p-[1.5px] transition-transform duration-300 group-hover:scale-105">
+          <div class="w-full h-full bg-studio-bg rounded-[10px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </div>
+        </div>
+        <div class="leading-none">
+          <span id="navBrandName" class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">Frame<span class="text-amber-400">Forge</span></span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-zinc-400 font-medium">Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+        <a href="#workflow" class="hover:text-white transition-colors">Process</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Packages</a>
+        <a href="#testimonials" class="hover:text-white transition-colors">Reviews</a>
+      </nav>
+
+      <!-- Desktop CTA & Admin Lock -->
+      <div class="hidden md:flex items-center gap-3">
+        <button id="navAdminBtn" aria-label="Owner Admin Login" title="Owner Admin CMS" class="relative p-2.5 rounded-xl bg-studio-card border border-studio-border text-zinc-400 hover:text-amber-400 hover:border-amber-500/40 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="navUnreadDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-cyan-400 border-2 border-studio-bg"></span>
+        </button>
+        <a href="#contact" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-all duration-200 glow-amber">
+          Book a Project
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex md:hidden items-center gap-2">
+        <button id="mobileAdminIconBtn" aria-label="Owner Admin Login" class="p-2 rounded-xl border border-studio-border text-zinc-400 hover:text-amber-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="p-2 rounded-xl border border-studio-border text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-studio-card border-b border-studio-border px-4 pt-2 pb-5 space-y-2">
+      <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Services</a>
+      <a href="#portfolio" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Portfolio</a>
+      <a href="#workflow" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Process</a>
+      <a href="#pricing" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Packages</a>
+      <a href="#testimonials" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Reviews</a>
+      <button id="mobileDrawerAdminBtn" class="w-full text-left px-3 py-2.5 rounded-lg text-amber-400 hover:bg-zinc-800/70 transition-colors font-medium">🔒 Owner Admin CMS</button>
+      <a href="#contact" class="mobile-link block mt-2 px-4 py-3 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-center">Book a Project</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden bg-grid">
+    <!-- Ambient Lighting Gradients -->
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] bg-amber-500/15 rounded-full blur-[120px]"></div>
+    <div class="pointer-events-none absolute top-1/3 right-1/4 w-[24rem] h-[24rem] bg-cyan-500/15 rounded-full blur-[120px]"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Status Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-studio-card border border-studio-border text-xs sm:text-sm text-zinc-300 mb-6 sm:mb-8">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span>FrameForgeStudio.com — Accepting New Clients for 2027</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 id="heroHeadline" class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white max-w-5xl mx-auto leading-[1.08]">
+        We Turn Raw Footage Into
+        <span class="bg-gradient-to-r from-amber-400 via-amber-200 to-cyan-400 bg-clip-text text-transparent"> Scroll-Stopping Stories</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p id="heroSubheadline" class="mt-6 text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+        High-retention Reels, cinematic YouTube videos, and conversion-focused commercial ads crafted with precision pacing, sound design, and color grading.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-base transition-all duration-200 glow-amber flex items-center justify-center gap-2">
+          <span>Book a Project</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </a>
+        <button id="openShowreelBtn" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-studio-card hover:bg-zinc-800 border border-studio-border text-white font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2.5 group">
+          <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </span>
+          <span>Watch Showreel</span>
+        </button>
+      </div>
+
+      <!-- Key Metrics Bar -->
+      <div class="mt-14 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
+        <div class="p-4 sm:p-5 rounded-2xl bg-studio-card/80 border border-studio-border">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-white">450+</p>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">Videos Delivered</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-studio-card/80 border border-studio-border">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-amber-400">12M+</p>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">Client Views Generated</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-studio-card/80 border border-studio-border">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-cyan-400">48 Hrs</p>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">Average Turnaround</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-studio-card/80 border border-studio-border">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-white">4.9/5</p>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">Client Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION ==================== -->
+  <section id="services" class="py-20 sm:py-24 border-t border-studio-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="text-cyan-400 font-semibold text-xs uppercase tracking-[0.2em]">Our Capabilities</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Editing Built for Retention & Impact</h2>
+        <p class="text-zinc-400 mt-4 text-sm sm:text-base">Every cut, transition, and sound cue is engineered to keep viewers watching until the final frame.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="group p-6 rounded-2xl bg-studio-card border border-studio-border hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-white mb-2">Short-Form Reels</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">Dynamic Instagram Reels, YouTube Shorts, and TikToks with crisp captions, hook pacing, and trend-ready sound design.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="group p-6 rounded-2xl bg-studio-card border border-studio-border hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <polygon points="10 9 15 12 10 15 10 9"></polygon>
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-white mb-2">YouTube Long-Form</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">Story-driven vlogs, podcasts, documentaries, and talking-head edits with B-roll integration and retention graphs in mind.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="group p-6 rounded-2xl bg-studio-card border border-studio-border hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-white mb-2">Commercial Ads</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">High-converting product promos, brand films, and paid social creatives tailored to maximize click-through and sales.</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="group p-6 rounded-2xl bg-studio-card border border-studio-border hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a10 10 0 0 1 0 20"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-white mb-2">Color & Motion GFX</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">Cinematic LUT color grading, smooth kinetic typography, custom lower thirds, and seamless visual effects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTFOLIO SECTION ==================== -->
+  <section id="portfolio" class="py-20 sm:py-24 bg-zinc-950/60 border-t border-studio-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-amber-400 font-semibold text-xs uppercase tracking-[0.2em]">Selected Works</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Portfolio Showcase</h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="portfolioFilters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-amber-500 text-zinc-950 transition-all">All</button>
+          <button data-filter="reels" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-studio-card text-zinc-300 border border-studio-border hover:border-zinc-600 transition-all">Reels</button>
+          <button data-filter="youtube" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-studio-card text-zinc-300 border border-studio-border hover:border-zinc-600 transition-all">YouTube</button>
+          <button data-filter="ads" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-studio-card text-zinc-300 border border-studio-border hover:border-zinc-600 transition-all">Ads</button>
+          <button data-filter="color" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-studio-card text-zinc-300 border border-studio-border hover:border-zinc-600 transition-all">Color Grading</button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+        <!-- Items rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3-STEP WORKFLOW ==================== -->
+  <section id="workflow" class="py-20 sm:py-24 border-t border-studio-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="text-cyan-400 font-semibold text-xs uppercase tracking-[0.2em]">How It Works</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Simple 3-Step Workflow</h2>
+        <p class="text-zinc-400 mt-4 text-sm sm:text-base">From raw camera files to publish-ready masterpieces without the back-and-forth chaos.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Step 1 -->
+        <div class="relative p-8 rounded-2xl bg-studio-card border border-studio-border">
+          <span class="font-display font-bold text-5xl text-zinc-800 select-none">01</span>
+          <h3 class="font-display font-semibold text-xl text-white mt-2">Send Your Footage</h3>
+          <p class="text-zinc-400 text-sm mt-3 leading-relaxed">Upload your raw clips via Google Drive, Frame.io, or Dropbox along with a quick brief or reference style.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative p-8 rounded-2xl bg-studio-card border border-amber-500/40">
+          <span class="font-display font-bold text-5xl text-amber-500/30 select-none">02</span>
+          <h3 class="font-display font-semibold text-xl text-white mt-2">Edit & Refine</h3>
+          <p class="text-zinc-400 text-sm mt-3 leading-relaxed">We craft the cut with pacing, motion graphics, sound design, and color grading—then review your feedback notes.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative p-8 rounded-2xl bg-studio-card border border-studio-border">
+          <span class="font-display font-bold text-5xl text-cyan-500/30 select-none">03</span>
+          <h3 class="font-display font-semibold text-xl text-white mt-2">Final Delivery</h3>
+          <p class="text-zinc-400 text-sm mt-3 leading-relaxed">Receive crisp 4K exports formatted for Instagram, YouTube, or ad platforms—ready to publish and grow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING / PACKAGES ==================== -->
+  <section id="pricing" class="py-20 sm:py-24 bg-zinc-950/60 border-t border-studio-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="text-amber-400 font-semibold text-xs uppercase tracking-[0.2em]">Transparent Pricing</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Choose Your Editing Package</h2>
+        <p class="text-zinc-400 mt-4 text-sm sm:text-base">Flexible plans designed for solo creators, growing channels, and ambitious brands.</p>
+      </div>
+
+      <div id="pricingGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        <!-- Packages rendered dynamically from CMS state / localStorage -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section id="testimonials" class="py-20 sm:py-24 border-t border-studio-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="text-cyan-400 font-semibold text-xs uppercase tracking-[0.2em]">Client Love</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Trusted by Creators & Brands</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+          <div class="text-amber-400 text-sm mb-4">★★★★★</div>
+          <p class="text-zinc-300 text-sm leading-relaxed">"FrameForge Studio doubled our average Reel watch time in the very first month. Their pacing and sound design are unmatched."</p>
+          <div class="mt-6 pt-4 border-t border-studio-border">
+            <p class="font-semibold text-white text-sm">Aarav Reddy</p>
+            <p class="text-zinc-400 text-xs">Tech YouTuber (180K Subs)</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+          <div class="text-amber-400 text-sm mb-4">★★★★★</div>
+          <p class="text-zinc-300 text-sm leading-relaxed">"We sent raw product shoots and got back ad creatives that looked like a full agency production. Super fast turnaround too."</p>
+          <div class="mt-6 pt-4 border-t border-studio-border">
+            <p class="font-semibold text-white text-sm">Meghana Nair</p>
+            <p class="text-zinc-400 text-xs">Founder, GlowSkin D2C</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+          <div class="text-amber-400 text-sm mb-4">★★★★★</div>
+          <p class="text-zinc-300 text-sm leading-relaxed">"Reliable, creative, and easy to communicate with. I just drop my raw files in Drive and get publish-ready YouTube videos back."</p>
+          <div class="mt-6 pt-4 border-t border-studio-border">
+            <p class="font-semibold text-white text-sm">Karthik Varma</p>
+            <p class="text-zinc-400 text-xs">Business Coach & Podcaster</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT / INQUIRY FORM ==================== -->
+  <section id="contact" class="py-20 sm:py-24 bg-zinc-950/60 border-t border-studio-border/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-studio-card border border-studio-border p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+          <!-- Left Info -->
+          <div class="lg:col-span-2 flex flex-col justify-between">
+            <div>
+              <span class="text-amber-400 font-semibold text-xs uppercase tracking-[0.2em]">Start a Project</span>
+              <h2 class="font-display font-bold text-3xl text-white mt-3">Let's Forge Your Next Viral Video</h2>
+              <p class="text-zinc-400 text-sm mt-4 leading-relaxed">Tell us about your footage, goals, and timeline. We usually respond within 2–4 hours.</p>
+            </div>
+
+            <div class="mt-8 space-y-4 text-sm text-zinc-300">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <span id="contactEmailText">hello@frameforgestudio.com</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"></path>
+                  </svg>
+                </div>
+                <span id="contactWhatsAppText">+91 98765 43210</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <span id="contactInstagramText">@frameforgestudio</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <form id="inquiryForm" class="lg:col-span-3 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5" for="clientName">Your Name *</label>
+                <input type="text" id="clientName" required placeholder="e.g. Rohan Kumar" class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5" for="clientContact">Email or WhatsApp *</label>
+                <input type="text" id="clientContact" required placeholder="e.g. +91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-1.5" for="editingType">Editing Service Needed *</label>
+              <select id="editingType" required class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm focus:outline-none focus:border-amber-500 transition-colors">
+                <option value="Short-Form Reels / Shorts">Short-Form Reels / Shorts</option>
+                <option value="YouTube Long-Form Editing">YouTube Long-Form Editing</option>
+                <option value="Commercial Ads & Promos">Commercial Ads & Promos</option>
+                <option value="Color Grading & Motion Graphics">Color Grading & Motion Graphics</option>
+                <option value="Monthly Creator Retainer">Monthly Creator Retainer</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-1.5" for="projectMessage">Project Details *</label>
+              <textarea id="projectMessage" rows="4" required placeholder="Share your video length, reference style, or deadline..." class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-all duration-200 glow-amber">
+              Send Project Inquiry
+            </button>
+
+            <!-- Submission Feedback Message -->
+            <div id="formFeedback" class="hidden p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-sm"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-studio-border/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+      <p>© 2027 <span id="footerBrandName" class="text-zinc-300 font-medium">FrameForge Studio</span> (FrameForgeStudio.com). All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#services" class="hover:text-zinc-300 transition-colors">Services</a>
+        <a href="#portfolio" class="hover:text-zinc-300 transition-colors">Portfolio</a>
+        <a href="#contact" class="hover:text-zinc-300 transition-colors">Contact</a>
+        <button id="footerAdminBtn" class="text-zinc-400 hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PREVIEW MODAL ==================== -->
+  <div id="previewModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-3xl rounded-2xl bg-studio-card border border-studio-border overflow-hidden shadow-2xl">
+      <!-- Close Button -->
+      <button id="closeModalBtn" aria-label="Close Preview" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-amber-500 hover:text-zinc-950 flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Modal Visual / Video Player Area -->
+      <div id="modalVisual" class="h-64 sm:h-96 w-full flex flex-col items-center justify-center text-center relative overflow-hidden bg-black">
+        <div id="modalPlaceholder" class="p-6 flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center mb-4">
+            <svg class="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+          <span id="modalCategory" class="px-3 py-1 rounded-full bg-black/50 text-xs font-semibold uppercase tracking-wider text-amber-400"></span>
+          <p class="text-xs text-zinc-200/80 mt-2">Upload a local video or paste a YouTube/MP4 URL inside the Admin CMS to play here.</p>
+        </div>
+        <div id="modalMediaContainer" class="hidden absolute inset-0 w-full h-full bg-black"></div>
+      </div>
+
+      <!-- Modal Details -->
+      <div class="p-6">
+        <h3 id="modalTitle" class="font-display font-bold text-2xl text-white"></h3>
+        <p id="modalDescription" class="text-zinc-400 text-sm mt-2 leading-relaxed"></p>
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-studio-border">
+          <span id="modalStats" class="text-cyan-400 text-sm font-medium"></span>
+          <a href="#contact" id="modalBookBtn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors">
+            Request Similar Edit
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PIN LOCK MODAL ==================== -->
+  <div id="pinModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-studio-card border border-studio-border p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Owner Admin Access</h3>
+        </div>
+        <button id="closePinModalBtn" class="text-zinc-400 hover:text-white">✕</button>
+      </div>
+      <p class="text-xs text-zinc-400 mb-4">Enter your Admin PIN to upload videos, edit packages, manage site settings, and view inquiries.</p>
+      <form id="pinForm" class="space-y-4">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="10" required placeholder="Enter PIN" class="w-full px-4 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-center tracking-[0.4em] text-lg font-display focus:outline-none focus:border-amber-500" />
+        <p id="pinError" class="hidden text-xs text-rose-400 text-center">Incorrect PIN. Please try again.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors">
+          Unlock Admin CMS
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD MODAL (OWNER CMS) ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md">
+    <div class="w-full max-w-5xl max-h-[92vh] flex flex-col rounded-2xl bg-studio-card border border-studio-border shadow-2xl overflow-hidden">
+      <!-- Top Bar -->
+      <div class="px-5 py-4 border-b border-studio-border flex flex-wrap items-center justify-between gap-3 bg-studio-bg/60">
+        <div>
+          <h2 class="font-display font-bold text-xl text-white flex items-center gap-2">
+            <span class="text-amber-400">FrameForge</span> Owner CMS
+          </h2>
+          <p class="text-xs text-zinc-400">Manage videos, packages, site details & client leads live.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="adminExitFromModal" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition-colors">
+            Save & Exit
+          </button>
+          <button id="closeAdminModalBtn" aria-label="Close Dashboard" class="p-2 rounded-xl bg-zinc-800 hover:bg-amber-500 hover:text-zinc-950 text-zinc-300 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-5 pt-3 border-b border-studio-border flex gap-2 overflow-x-auto bg-studio-bg/30">
+        <button data-tab="videos" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-studio-card text-amber-400 border border-b-0 border-studio-border">
+          Portfolio Videos
+        </button>
+        <button data-tab="packages" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:text-white">
+          Packages
+        </button>
+        <button data-tab="settings" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:text-white">
+          Site Settings
+        </button>
+        <button data-tab="inquiries" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:text-white flex items-center gap-2">
+          <span>Inquiries</span>
+          <span id="inquiriesBadge" class="hidden px-2 py-0.5 rounded-full bg-cyan-500 text-zinc-950 text-[10px] font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+        <!-- TAB 1: PORTFOLIO VIDEOS -->
+        <div id="tab-videos" class="admin-tab-panel space-y-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-studio-bg border border-studio-border">
+            <h3 id="videoFormHeading" class="font-display font-semibold text-base text-white mb-1">Add New Portfolio Video</h3>
+            <p class="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 mb-4">
+              Note: Uploaded local video files play immediately in this browser session (while metadata & URLs save permanently in <code>localStorage</code>). For permanent cloud hosting visible to all visitors, connect Firebase Storage or paste a YouTube / Google Drive / MP4 URL.
+            </p>
+            <form id="adminVideoForm" class="space-y-4">
+              <input type="hidden" id="editVideoId" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Video Title *</label>
+                  <input id="videoTitle" type="text" required placeholder="e.g. Cinematic Brand Launch Reel" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Category *</label>
+                  <select id="videoCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500">
+                    <option value="reels">Reels</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="ads">Ads</option>
+                    <option value="color">Color Grading</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Duration / Label</label>
+                  <input id="videoDuration" type="text" placeholder="e.g. 0:45" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Stats / Result Highlight</label>
+                  <input id="videoStats" type="text" placeholder="e.g. 1.2M Views · 8.5% Engagement" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Upload Local Video File (instant preview)</label>
+                  <input id="videoFileInput" type="file" accept="video/*" class="w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-zinc-950 file:font-semibold hover:file:bg-amber-400 cursor-pointer" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">OR Paste Video URL (MP4 / YouTube / Vimeo)</label>
+                  <input id="videoUrlInput" type="url" placeholder="https://youtube.com/watch?v=... or .mp4 link" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Optional Thumbnail Upload</label>
+                  <input id="thumbFileInput" type="file" accept="image/*" class="w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-500 file:text-zinc-950 file:font-semibold hover:file:bg-cyan-400 cursor-pointer" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">OR Thumbnail Image URL</label>
+                  <input id="thumbUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">Description *</label>
+                <textarea id="videoDescription" rows="2" required placeholder="Brief summary of the edit, pacing, sound design, and color grade..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500 resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="submit" id="saveVideoBtn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors">
+                  Add Video to Portfolio
+                </button>
+                <button type="button" id="cancelEditVideoBtn" class="hidden px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm transition-colors">
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h3 class="font-display font-semibold text-base text-white mb-3">Existing Portfolio Videos</h3>
+            <div id="adminVideosList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PACKAGES -->
+        <div id="tab-packages" class="admin-tab-panel hidden space-y-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-studio-bg border border-studio-border">
+            <h3 id="pkgFormHeading" class="font-display font-semibold text-base text-white mb-3">Add or Edit Package</h3>
+            <form id="adminPackageForm" class="space-y-4">
+              <input type="hidden" id="editPkgId" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Package Name *</label>
+                  <input id="pkgName" type="text" required placeholder="e.g. Starter Reel Pack" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Price *</label>
+                  <input id="pkgPrice" type="text" required placeholder="e.g. ₹7,999" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Billing / Unit</label>
+                  <input id="pkgUnit" type="text" placeholder="e.g. / 5 reels" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Subtitle / Delivery Info</label>
+                  <input id="pkgSubtitle" type="text" placeholder="e.g. Ideal for testing our style & quick growth." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Optional Badge (e.g. Most Popular)</label>
+                  <input id="pkgBadge" type="text" placeholder="Leave blank for no badge" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">Features (one per line) *</label>
+                <textarea id="pkgFeatures" rows="4" required placeholder="Up to 60s vertical edits (9:16)&#10;Animated captions & emojis&#10;Sound effects & basic color grade" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="submit" id="savePkgBtn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors">
+                  Save Package
+                </button>
+                <button type="button" id="cancelEditPkgBtn" class="hidden px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm transition-colors">
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h3 class="font-display font-semibold text-base text-white mb-3">Active Packages</h3>
+            <div id="adminPackagesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SITE SETTINGS -->
+        <div id="tab-settings" class="admin-tab-panel hidden">
+          <form id="adminSettingsForm" class="p-4 sm:p-5 rounded-2xl bg-studio-bg border border-studio-border space-y-4">
+            <h3 class="font-display font-semibold text-base text-white">Website Content & Contact Settings</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">Brand Name</label>
+                <input id="settingBrandName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">Admin PIN</label>
+                <input id="settingPin" type="text" maxlength="10" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Hero Headline</label>
+              <input id="settingHeroHeadline" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Hero Subheadline</label>
+              <textarea id="settingHeroSubheadline" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500 resize-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Showreel Video URL (YouTube / Vimeo / MP4)</label>
+              <input id="settingShowreelUrl" type="url" placeholder="https://youtube.com/watch?v=..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">WhatsApp Number</label>
+                <input id="settingWhatsApp" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">Contact Email</label>
+                <input id="settingEmail" type="email" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">Instagram Handle</label>
+                <input id="settingInstagram" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors">
+                Save Site Settings
+              </button>
+              <button type="button" id="resetDefaultsBtn" class="px-4 py-2.5 rounded-xl border border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs font-semibold transition-colors">
+                Reset All to Defaults
+              </button>
+            </div>
+            <p id="settingsSavedMsg" class="hidden text-xs text-cyan-400 font-medium">Settings saved and applied live!</p>
+          </form>
+        </div>
+
+        <!-- TAB 4: INQUIRIES INBOX -->
+        <div id="tab-inquiries" class="admin-tab-panel hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-semibold text-base text-white">Client Inquiries Inbox</h3>
+            <span class="text-xs text-zinc-400">Saved locally from the Contact form</span>
+          </div>
+          <div id="adminInquiriesList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'frameforge_cms_state_v1';
+
+    // Default initial data
+    const defaultData = {
+      settings: {
+        brandName: 'FrameForge Studio',
+        pin: '9696',
+        heroHeadline: 'We Turn Raw Footage Into Scroll-Stopping Stories',
+        heroSubheadline: 'High-retention Reels, cinematic YouTube videos, and conversion-focused commercial ads crafted with precision pacing, sound design, and color grading.',
+        showreelUrl: '',
+        whatsapp: '+91 98765 43210',
+        email: 'hello@frameforgestudio.com',
+        instagram: '@frameforgestudio'
+      },
+      portfolio: [
+        {
+          id: 1,
+          title: 'Luxury Fitness Brand Launch Reel',
+          category: 'reels',
+          categoryLabel: 'Instagram Reel',
+          duration: '0:42',
+          stats: '1.4M Views · 8.2% Engagement',
+          gradient: 'from-amber-600/40 via-zinc-900 to-cyan-600/30',
+          description: 'Fast-paced beat-sync editing with punchy sound effects, kinetic typography, and crisp contrast grading tailored for high retention.',
+          videoUrl: '',
+          thumbUrl: ''
+        },
+        {
+          id: 2,
+          title: 'Founder Documentary — Episode 04',
+          category: 'youtube',
+          categoryLabel: 'YouTube Long-Form',
+          duration: '14:28',
+          stats: '64% Avg View Duration',
+          gradient: 'from-cyan-600/40 via-zinc-900 to-slate-900',
+          description: 'Multi-cam narrative cut with animated chapters, clean lower thirds, custom B-roll overlays, and warm cinematic color grading.',
+          videoUrl: '',
+          thumbUrl: ''
+        },
+        {
+          id: 3,
+          title: 'GlowSkin Serum Product Promo',
+          category: 'ads',
+          categoryLabel: 'Commercial Ad',
+          duration: '0:30',
+          stats: '3.8x ROAS on Meta Ads',
+          gradient: 'from-amber-500/35 via-rose-900/20 to-zinc-900',
+          description: 'High-converting paid social ad featuring a 3-second scroll-stopping hook, clean product callouts, and studio-grade color correction.',
+          videoUrl: '',
+          thumbUrl: ''
+        },
+        {
+          id: 4,
+          title: 'Minimalist Tech Setup Breakdown',
+          category: 'reels',
+          categoryLabel: 'YouTube Short',
+          duration: '0:55',
+          stats: '890K Views · 42K Likes',
+          gradient: 'from-sky-600/40 via-zinc-900 to-amber-500/20',
+          description: 'Smooth speed-ramps, subtle UI callouts, and dynamic captions engineered to keep tech audiences locked in till the end.',
+          videoUrl: '',
+          thumbUrl: ''
+        },
+        {
+          id: 5,
+          title: 'Real Estate Penthouse Showcase',
+          category: 'ads',
+          categoryLabel: 'Commercial Ad',
+          duration: '1:15',
+          stats: '18 Qualified Buyer Leads',
+          gradient: 'from-amber-500/30 via-zinc-900 to-cyan-500/30',
+          description: 'Cinematic walkthrough with stabilized transitions, ambient soundscape design, and elegant typography highlighting property specs.',
+          videoUrl: '',
+          thumbUrl: ''
+        },
+        {
+          id: 6,
+          title: 'Podcast Highlight & Story Arc',
+          category: 'youtube',
+          categoryLabel: 'YouTube Long-Form',
+          duration: '18:05',
+          stats: '210K Organic Views',
+          gradient: 'from-indigo-600/35 via-zinc-900 to-cyan-600/25',
+          description: 'Full podcast edit featuring tight audio cleanup, dynamic camera switching, and visual story aids to boost subscriber growth.',
+          videoUrl: '',
+          thumbUrl: ''
+        }
+      ],
+      packages: [
+        {
+          id: 'pkg-1',
+          name: 'Starter Reel Pack',
+          price: '₹7,999',
+          unit: '/ 5 reels',
+          subtitle: 'Ideal for testing our style & quick growth.',
+          badge: '',
+          features: [
+            'Up to 60s vertical edits (9:16)',
+            'Animated captions & emojis',
+            'Sound effects & basic color grade',
+            '2 rounds of revisions'
+          ]
+        },
+        {
+          id: 'pkg-2',
+          name: 'Creator Monthly',
+          price: '₹24,999',
+          unit: '/ month',
+          subtitle: 'Consistent editing for active creators.',
+          badge: 'Most Popular',
+          features: [
+            '12 Reels / Shorts per month',
+            '2 YouTube long-form edits (up to 15m)',
+            'Custom motion graphics & LUTs',
+            'Priority 48-hour turnaround',
+            'Unlimited revisions'
+          ]
+        },
+        {
+          id: 'pkg-3',
+          name: 'Commercial Brand',
+          price: 'Custom',
+          unit: '/ project',
+          subtitle: 'High-impact ad creatives & brand films.',
+          badge: '',
+          features: [
+            'Ad scripts, hooks & A/B variations',
+            '3D/2D motion graphics & VFX',
+            'Cinema-grade color grading',
+            'Dedicated project manager'
+          ]
+        }
+      ],
+      inquiries: []
+    };
+
+    // In-memory blob storage for large local videos/thumbs during current session
+    const sessionMedia = {};
+    let isAdminMode = false;
+    let currentFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultData));
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...defaultData.settings, ...(parsed.settings || {}) },
+          portfolio: Array.isArray(parsed.portfolio) ? parsed.portfolio : defaultData.portfolio,
+          packages: Array.isArray(parsed.packages) ? parsed.packages : defaultData.packages,
+          inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : []
+        };
+      } catch {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('LocalStorage save warning:', err);
+      }
+      updateUnreadBadge();
+    }
+
+    function categoryLabelFromKey(key) {
+      const map = {
+        reels: 'Reels / Shorts',
+        youtube: 'YouTube Long-Form',
+        ads: 'Commercial Ad',
+        color: 'Color Grading'
+      };
+      return map[key] || 'Video Edit';
+    }
+
+    function toEmbedUrl(url) {
+      if (!url) return null;
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+      if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`;
+      return null;
+    }
+
+    // Apply live site settings to DOM
+    function applySiteSettings() {
+      const s = state.settings;
+      const navBrand = document.getElementById('navBrandName');
+      const footerBrand = document.getElementById('footerBrandName');
+      if (navBrand) navBrand.textContent = s.brandName;
+      if (footerBrand) footerBrand.textContent = s.brandName;
+      document.getElementById('heroHeadline').textContent = s.heroHeadline;
+      document.getElementById('heroSubheadline').textContent = s.heroSubheadline;
+      document.getElementById('contactEmailText').textContent = s.email;
+      document.getElementById('contactWhatsAppText').textContent = s.whatsapp;
+      document.getElementById('contactInstagramText').textContent = s.instagram;
+      document.title = `${s.brandName} | Precision Video Editing Agency`;
+    }
+
+    // Render live portfolio grid
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderPortfolio(filter = currentFilter) {
+      currentFilter = filter;
+      const filtered = filter === 'all'
+        ? state.portfolio
+        : state.portfolio.filter(item => item.category === filter);
+
+      if (filtered.length === 0) {
+        portfolioGrid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">No videos in this category yet. Add one via Owner Admin CMS.</div>`;
+        return;
+      }
+
+      portfolioGrid.innerHTML = filtered.map(item => {
+        const thumb = sessionMedia[`thumb_${item.id}`] || item.thumbUrl;
+        const bgStyle = thumb
+          ? `background-image: linear-gradient(to top, rgba(9,9,11,0.8), rgba(9,9,11,0.25)), url('${thumb}'); background-size: cover; background-position: center;`
+          : '';
+        return `
+          <article data-id="${item.id}" class="portfolio-card group cursor-pointer rounded-2xl bg-studio-card border border-studio-border overflow-hidden hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-1">
+            <div class="relative h-52 bg-gradient-to-br ${item.gradient || 'from-amber-600/35 via-zinc-900 to-cyan-600/25'} flex items-center justify-center overflow-hidden" style="${bgStyle}">
+              <div class="w-14 h-14 rounded-full bg-black/50 border border-white/25 backdrop-blur-sm flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-zinc-950 transition-all duration-300">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-[11px] font-semibold uppercase tracking-wider text-zinc-200 border border-white/10">
+                ${item.categoryLabel || categoryLabelFromKey(item.category)}
+              </span>
+              ${item.duration ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/70 text-[11px] font-medium text-zinc-200">${item.duration}</span>` : ''}
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-semibold text-lg text-white group-hover:text-amber-400 transition-colors">${item.title}</h3>
+              <p class="text-xs text-cyan-400 mt-1.5 font-medium">${item.stats || 'Custom Edit'}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.portfolio-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const itemId = Number(card.dataset.id);
+          const item = state.portfolio.find(p => p.id === itemId);
+          if (item) openModal(item);
+        });
+      });
+    }
+
+    // Render live pricing packages
+    function renderPackages() {
+      const grid = document.getElementById('pricingGrid');
+      grid.innerHTML = state.packages.map(pkg => {
+        const isFeatured = Boolean(pkg.badge && pkg.badge.trim().length > 0);
+        return `
+          <div class="relative p-8 rounded-2xl ${isFeatured ? 'bg-gradient-to-b from-amber-500/10 to-studio-card border-2 border-amber-500 glow-amber' : 'bg-studio-card border border-studio-border'} flex flex-col">
+            ${isFeatured ? `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500 text-zinc-950 font-bold text-xs uppercase tracking-wider">${pkg.badge}</div>` : ''}
+            <h3 class="font-display font-semibold text-xl text-white">${pkg.name}</h3>
+            <p class="text-zinc-400 text-sm mt-1">${pkg.subtitle || ''}</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="font-display font-bold text-4xl text-white">${pkg.price}</span>
+              <span class="text-zinc-400 text-sm">${pkg.unit || ''}</span>
+            </div>
+            <ul class="mt-8 space-y-3.5 text-sm text-zinc-300 flex-1">
+              ${(pkg.features || []).map(f => `<li class="flex items-center gap-2.5"><span class="${isFeatured ? 'text-amber-400' : 'text-cyan-400'}">✓</span> ${f}</li>`).join('')}
+            </ul>
+            <a href="#contact" class="mt-8 w-full py-3.5 rounded-xl ${isFeatured ? 'bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold' : 'bg-zinc-800 hover:bg-zinc-700 text-white font-semibold'} text-center text-sm transition-colors">
+              Book ${pkg.name}
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Filter click handlers
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-amber-500', 'text-zinc-950');
+          b.classList.add('bg-studio-card', 'text-zinc-300', 'border', 'border-studio-border');
+        });
+        btn.classList.add('bg-amber-500', 'text-zinc-950');
+        btn.classList.remove('bg-studio-card', 'text-zinc-300', 'border', 'border-studio-border');
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // Preview Modal controls
+    const previewModal = document.getElementById('previewModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalBookBtn = document.getElementById('modalBookBtn');
+    const modalVisual = document.getElementById('modalVisual');
+    const modalPlaceholder = document.getElementById('modalPlaceholder');
+    const modalMediaContainer = document.getElementById('modalMediaContainer');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalStats = document.getElementById('modalStats');
+
+    function openModal(item) {
+      modalVisual.className = `h-64 sm:h-96 w-full flex flex-col items-center justify-center text-center relative overflow-hidden bg-gradient-to-br ${item.gradient || 'from-amber-500/35 via-zinc-900 to-cyan-500/35'}`;
+      modalCategory.textContent = item.categoryLabel || categoryLabelFromKey(item.category);
+      modalTitle.textContent = item.title;
+      modalDescription.textContent = item.description;
+      modalStats.textContent = item.stats || '';
+
+      const blobUrl = item.id ? sessionMedia[`video_${item.id}`] : null;
+      const sourceUrl = blobUrl || item.videoUrl || '';
+      const embedUrl = toEmbedUrl(sourceUrl);
+
+      if (sourceUrl) {
+        modalPlaceholder.classList.add('hidden');
+        modalMediaContainer.classList.remove('hidden');
+        if (embedUrl) {
+          modalMediaContainer.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+        } else {
+          modalMediaContainer.innerHTML = `<video src="${sourceUrl}" controls autoplay class="w-full h-full object-contain bg-black"></video>`;
+        }
+      } else {
+        modalPlaceholder.classList.remove('hidden');
+        modalMediaContainer.classList.add('hidden');
+        modalMediaContainer.innerHTML = '';
+      }
+
+      previewModal.classList.remove('hidden');
+      previewModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      previewModal.classList.add('hidden');
+      previewModal.classList.remove('flex');
+      modalMediaContainer.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBookBtn.addEventListener('click', closeModal);
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) closeModal();
+    });
+
+    // Showreel button
+    document.getElementById('openShowreelBtn').addEventListener('click', () => {
+      openModal({
+        title: `${state.settings.brandName} — Official Showreel`,
+        categoryLabel: 'Agency Showreel',
+        gradient: 'from-amber-500/40 via-zinc-900 to-cyan-500/40',
+        description: 'A showcase of our sharpest cuts, motion graphics, color grades, and sound design across Reels, YouTube, and commercial campaigns.',
+        stats: '4K · 60fps · Custom Sound Design',
+        videoUrl: state.settings.showreelUrl || ''
+      });
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // Inquiry Form Submission Handler (saves into localStorage CMS inbox)
+    const inquiryForm = document.getElementById('inquiryForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('clientContact').value.trim();
+      const editingType = document.getElementById('editingType').value;
+      const message = document.getElementById('projectMessage').value.trim();
+
+      state.inquiries.unshift({
+        id: Date.now(),
+        name,
+        contact,
+        editingType,
+        message,
+        createdAt: new Date().toLocaleString(),
+        contacted: false
+      });
+      saveState();
+      if (isAdminMode) renderAdminInquiries();
+
+      formFeedback.textContent = `Thank you, ${name}! Your inquiry for "${editingType}" has been received. ${state.settings.brandName} will reach out soon.`;
+      formFeedback.classList.remove('hidden');
+      inquiryForm.reset();
+
+      setTimeout(() => {
+        formFeedback.classList.add('hidden');
+      }, 7000);
+    });
+
+    // ==================== OWNER ADMIN CMS LOGIC ====================
+    const pinModal = document.getElementById('pinModal');
+    const adminModal = document.getElementById('adminModal');
+    const adminActiveBar = document.getElementById('adminActiveBar');
+    const pinInput = document.getElementById('pinInput');
+    const pinError = document.getElementById('pinError');
+
+    function requestAdminAccess() {
+      if (isAdminMode) {
+        openAdminDashboard();
+        return;
+      }
+      pinError.classList.add('hidden');
+      pinInput.value = '';
+      pinModal.classList.remove('hidden');
+      pinModal.classList.add('flex');
+      setTimeout(() => pinInput.focus(), 50);
+    }
+
+    function openAdminDashboard() {
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      renderAdminVideos();
+      renderAdminPackages();
+      populateSettingsForm();
+      renderAdminInquiries();
+    }
+
+    function closeAdminDashboard() {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function exitAdminMode() {
+      isAdminMode = false;
+      adminActiveBar.classList.add('hidden');
+      closeAdminDashboard();
+    }
+
+    // Triggers for Admin PIN modal
+    ['navAdminBtn', 'mobileAdminIconBtn', 'footerAdminBtn', 'mobileDrawerAdminBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+        requestAdminAccess();
+      });
+    });
+
+    document.getElementById('closePinModalBtn').addEventListener('click', () => {
+      pinModal.classList.add('hidden');
+      pinModal.classList.remove('flex');
+    });
+
+    document.getElementById('pinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === String(state.settings.pin)) {
+        isAdminMode = true;
+        pinModal.classList.add('hidden');
+        pinModal.classList.remove('flex');
+        adminActiveBar.classList.remove('hidden');
+        openAdminDashboard();
+      } else {
+        pinError.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('openDashboardFromBar').addEventListener('click', openAdminDashboard);
+    document.getElementById('exitAdminBtn').addEventListener('click', exitAdminMode);
+    document.getElementById('adminExitFromModal').addEventListener('click', exitAdminMode);
+    document.getElementById('closeAdminModalBtn').addEventListener('click', closeAdminDashboard);
+
+    // Admin Tabs switching
+    const adminTabs = document.querySelectorAll('.admin-tab');
+    adminTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        adminTabs.forEach(t => {
+          t.classList.remove('bg-studio-card', 'text-amber-400', 'border', 'border-b-0', 'border-studio-border');
+          t.classList.add('text-zinc-400');
+        });
+        tab.classList.add('bg-studio-card', 'text-amber-400', 'border', 'border-b-0', 'border-studio-border');
+        tab.classList.remove('text-zinc-400');
+
+        document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${tab.dataset.tab}`).classList.remove('hidden');
+      });
+    });
+
+    // --- TAB 1: Portfolio Video CRUD ---
+    const adminVideoForm = document.getElementById('adminVideoForm');
+    const cancelEditVideoBtn = document.getElementById('cancelEditVideoBtn');
+
+    function resetVideoForm() {
+      adminVideoForm.reset();
+      document.getElementById('editVideoId').value = '';
+      document.getElementById('videoFormHeading').textContent = 'Add New Portfolio Video';
+      document.getElementById('saveVideoBtn').textContent = 'Add Video to Portfolio';
+      cancelEditVideoBtn.classList.add('hidden');
+    }
+
+    cancelEditVideoBtn.addEventListener('click', resetVideoForm);
+
+    adminVideoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editVideoId').value;
+      const id = editId ? Number(editId) : Date.now();
+      const title = document.getElementById('videoTitle').value.trim();
+      const category = document.getElementById('videoCategory').value;
+      const duration = document.getElementById('videoDuration').value.trim();
+      const stats = document.getElementById('videoStats').value.trim();
+      const description = document.getElementById('videoDescription').value.trim();
+      const videoUrl = document.getElementById('videoUrlInput').value.trim();
+      const thumbUrl = document.getElementById('thumbUrlInput').value.trim();
+      const videoFile = document.getElementById('videoFileInput').files[0];
+      const thumbFile = document.getElementById('thumbFileInput').files[0];
+
+      if (videoFile) {
+        sessionMedia[`video_${id}`] = URL.createObjectURL(videoFile);
+      }
+      if (thumbFile) {
+        sessionMedia[`thumb_${id}`] = URL.createObjectURL(thumbFile);
+      }
+
+      const payload = {
+        id,
+        title,
+        category,
+        categoryLabel: categoryLabelFromKey(category),
+        duration,
+        stats,
+        description,
+        videoUrl,
+        thumbUrl,
+        gradient: 'from-amber-600/35 via-zinc-900 to-cyan-600/30'
+      };
+
+      if (editId) {
+        const idx = state.portfolio.findIndex(v => v.id === id);
+        if (idx !== -1) state.portfolio[idx] = { ...state.portfolio[idx], ...payload };
+      } else {
+        state.portfolio.unshift(payload);
+      }
+
+      saveState();
+      renderPortfolio(currentFilter);
+      renderAdminVideos();
+      resetVideoForm();
+    });
+
+    function renderAdminVideos() {
+      const container = document.getElementById('adminVideosList');
+      if (state.portfolio.length === 0) {
+        container.innerHTML = `<p class="text-xs text-zinc-500">No videos yet. Add your first video above.</p>`;
+        return;
+      }
+      container.innerHTML = state.portfolio.map(v => `
+        <div class="p-3.5 rounded-xl bg-studio-bg border border-studio-border flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold text-white truncate">${v.title}</p>
+            <p class="text-xs text-zinc-400">${v.categoryLabel || categoryLabelFromKey(v.category)} ${v.duration ? '· ' + v.duration : ''} ${sessionMedia[`video_${v.id}`] ? '· <span class="text-cyan-400">Local video ready</span>' : (v.videoUrl ? '· <span class="text-amber-400">URL linked</span>' : '')}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-edit-video="${v.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-white font-medium">Edit</button>
+            <button data-del-video="${v.id}" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-xs text-rose-400 font-medium">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-edit-video]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.portfolio.find(v => v.id === Number(btn.dataset.editVideo));
+          if (!item) return;
+          document.getElementById('editVideoId').value = item.id;
+          document.getElementById('videoTitle').value = item.title;
+          document.getElementById('videoCategory').value = item.category;
+          document.getElementById('videoDuration').value = item.duration || '';
+          document.getElementById('videoStats').value = item.stats || '';
+          document.getElementById('videoDescription').value = item.description || '';
+          document.getElementById('videoUrlInput').value = item.videoUrl || '';
+          document.getElementById('thumbUrlInput').value = item.thumbUrl || '';
+          document.getElementById('videoFormHeading').textContent = 'Edit Portfolio Video';
+          document.getElementById('saveVideoBtn').textContent = 'Update Video';
+          cancelEditVideoBtn.classList.remove('hidden');
+        });
+      });
+
+      container.querySelectorAll('[data-del-video]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.delVideo);
+          state.portfolio = state.portfolio.filter(v => v.id !== id);
+          delete sessionMedia[`video_${id}`];
+          delete sessionMedia[`thumb_${id}`];
+          saveState();
+          renderPortfolio(currentFilter);
+          renderAdminVideos();
+        });
+      });
+    }
+
+    // --- TAB 2: Packages CRUD ---
+    const adminPackageForm = document.getElementById('adminPackageForm');
+    const cancelEditPkgBtn = document.getElementById('cancelEditPkgBtn');
+
+    function resetPkgForm() {
+      adminPackageForm.reset();
+      document.getElementById('editPkgId').value = '';
+      document.getElementById('pkgFormHeading').textContent = 'Add or Edit Package';
+      document.getElementById('savePkgBtn').textContent = 'Save Package';
+      cancelEditPkgBtn.classList.add('hidden');
+    }
+
+    cancelEditPkgBtn.addEventListener('click', resetPkgForm);
+
+    adminPackageForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editPkgId').value;
+      const id = editId || `pkg-${Date.now()}`;
+      const pkg = {
+        id,
+        name: document.getElementById('pkgName').value.trim(),
+        price: document.getElementById('pkgPrice').value.trim(),
+        unit: document.getElementById('pkgUnit').value.trim(),
+        subtitle: document.getElementById('pkgSubtitle').value.trim(),
+        badge: document.getElementById('pkgBadge').value.trim(),
+        features: document.getElementById('pkgFeatures').value.split('\n').map(f => f.trim()).filter(Boolean)
+      };
+
+      if (editId) {
+        const idx = state.packages.findIndex(p => p.id === editId);
+        if (idx !== -1) state.packages[idx] = pkg;
+      } else {
+        state.packages.push(pkg);
+      }
+
+      saveState();
+      renderPackages();
+      renderAdminPackages();
+      resetPkgForm();
+    });
+
+    function renderAdminPackages() {
+      const container = document.getElementById('adminPackagesList');
+      container.innerHTML = state.packages.map(pkg => `
+        <div class="p-4 rounded-xl bg-studio-bg border border-studio-border flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-display font-semibold text-white">${pkg.name}</p>
+              ${pkg.badge ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-bold">${pkg.badge}</span>` : ''}
+            </div>
+            <p class="text-sm text-cyan-400 font-semibold mt-1">${pkg.price} <span class="text-zinc-400 text-xs font-normal">${pkg.unit || ''}</span></p>
+            <p class="text-xs text-zinc-400 mt-1">${(pkg.features || []).length} features listed</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-studio-border">
+            <button data-edit-pkg="${pkg.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-white font-medium">Edit</button>
+            <button data-del-pkg="${pkg.id}" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-xs text-rose-400 font-medium">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-edit-pkg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pkg = state.packages.find(p => p.id === btn.dataset.editPkg);
+          if (!pkg) return;
+          document.getElementById('editPkgId').value = pkg.id;
+          document.getElementById('pkgName').value = pkg.name;
+          document.getElementById('pkgPrice').value = pkg.price;
+          document.getElementById('pkgUnit').value = pkg.unit || '';
+          document.getElementById('pkgSubtitle').value = pkg.subtitle || '';
+          document.getElementById('pkgBadge').value = pkg.badge || '';
+          document.getElementById('pkgFeatures').value = (pkg.features || []).join('\n');
+          document.getElementById('pkgFormHeading').textContent = `Editing: ${pkg.name}`;
+          document.getElementById('savePkgBtn').textContent = 'Update Package';
+          cancelEditPkgBtn.classList.remove('hidden');
+        });
+      });
+
+      container.querySelectorAll('[data-del-pkg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.packages = state.packages.filter(p => p.id !== btn.dataset.delPkg);
+          saveState();
+          renderPackages();
+          renderAdminPackages();
+        });
+      });
+    }
+
+    // --- TAB 3: Site Settings ---
+    function populateSettingsForm() {
+      const s = state.settings;
+      document.getElementById('settingBrandName').value = s.brandName;
+      document.getElementById('settingPin').value = s.pin;
+      document.getElementById('settingHeroHeadline').value = s.heroHeadline;
+      document.getElementById('settingHeroSubheadline').value = s.heroSubheadline;
+      document.getElementById('settingShowreelUrl').value = s.showreelUrl || '';
+      document.getElementById('settingWhatsApp').value = s.whatsapp;
+      document.getElementById('settingEmail').value = s.email;
+      document.getElementById('settingInstagram').value = s.instagram;
+    }
+
+    document.getElementById('adminSettingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.settings = {
+        brandName: document.getElementById('settingBrandName').value.trim() || 'FrameForge Studio',
+        pin: document.getElementById('settingPin').value.trim() || '9696',
+        heroHeadline: document.getElementById('settingHeroHeadline').value.trim(),
+        heroSubheadline: document.getElementById('settingHeroSubheadline').value.trim(),
+        showreelUrl: document.getElementById('settingShowreelUrl').value.trim(),
+        whatsapp: document.getElementById('settingWhatsApp').value.trim(),
+        email: document.getElementById('settingEmail').value.trim(),
+        instagram: document.getElementById('settingInstagram').value.trim()
+      };
+      saveState();
+      applySiteSettings();
+      const msg = document.getElementById('settingsSavedMsg');
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 3000);
+    });
+
+    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(defaultData));
+      saveState();
+      applySiteSettings();
+      renderPortfolio('all');
+      renderPackages();
+      renderAdminVideos();
+      renderAdminPackages();
+      populateSettingsForm();
+      renderAdminInquiries();
+    });
+
+    // --- TAB 4: Client Inquiries Inbox ---
+    function updateUnreadBadge() {
+      const unread = state.inquiries.filter(i => !i.contacted).length;
+      const badge = document.getElementById('inquiriesBadge');
+      const dot = document.getElementById('navUnreadDot');
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove('hidden');
+        dot.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        dot.classList.add('hidden');
+      }
+    }
+
+    function renderAdminInquiries() {
+      const container = document.getElementById('adminInquiriesList');
+      if (state.inquiries.length === 0) {
+        container.innerHTML = `<div class="p-6 rounded-xl bg-studio-bg border border-studio-border text-center text-xs text-zinc-500">No client inquiries yet. Submissions from the Contact form will appear here.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.inquiries.map(inq => `
+        <div class="p-4 rounded-xl bg-studio-bg border ${inq.contacted ? 'border-studio-border opacity-75' : 'border-cyan-500/40'} space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-semibold text-white text-sm">${inq.name}</span>
+              <span class="text-xs text-cyan-400 ml-2">${inq.contact}</span>
+            </div>
+            <span class="text-[11px] text-zinc-500">${inq.createdAt}</span>
+          </div>
+          <p class="text-xs text-amber-400 font-medium">${inq.editingType}</p>
+          <p class="text-xs text-zinc-300 leading-relaxed">${inq.message}</p>
+          <div class="flex items-center gap-2 pt-2 border-t border-studio-border">
+            <button data-toggle-inq="${inq.id}" class="px-3 py-1 rounded-lg ${inq.contacted ? 'bg-zinc-800 text-zinc-300' : 'bg-cyan-500 text-zinc-950 font-semibold'} text-xs">
+              ${inq.contacted ? 'Mark Unread' : 'Mark Contacted'}
+            </button>
+            <button data-del-inq="${inq.id}" class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-xs text-rose-400">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-toggle-inq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.inquiries.find(i => i.id === Number(btn.dataset.toggleInq));
+          if (item) item.contacted = !item.contacted;
+          saveState();
+          renderAdminInquiries();
+        });
+      });
+
+      container.querySelectorAll('[data-del-inq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.inquiries = state.inquiries.filter(i => i.id !== Number(btn.dataset.delInq));
+          saveState();
+          renderAdminInquiries();
+        });
+      });
+    }
+
+    // Initial render
+    applySiteSettings();
+    renderPortfolio('all');
+    renderPackages();
+    updateUnreadBadge();
+  </script>
+</body>
+</html>
+```
